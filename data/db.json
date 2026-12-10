@@ -1,0 +1,181 @@
+{
+  "semesters": [
+    {
+      "id": "sem-1-1",
+      "slug": "1st-year-1st-semester",
+      "title": "1st Year · 1st Semester",
+      "year": 1,
+      "term": 1,
+      "status": "live",
+      "collection": "Collection A",
+      "description": "The first semester of the BIT programme. Notes and PDFs shared by teachers or drawn from publicly available sources.",
+      "order": 1,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "sem-1-2",
+      "slug": "1st-year-2nd-semester",
+      "title": "1st Year · 2nd Semester",
+      "year": 1,
+      "term": 2,
+      "status": "soon",
+      "collection": "Collection A",
+      "description": "Subject list and materials will be published once they are reviewed and verified.",
+      "order": 2,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T16:03:32.387Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-digital-logic",
+      "semesterId": "sem-1-1",
+      "code": "BIT101",
+      "title": "Digital Logic",
+      "description": "Number systems, Boolean algebra, combinational and sequential circuits.",
+      "type": "notes",
+      "url": "https://drive.google.com/drive/folders/1jHgwGtPgsaQhB6wS7kbqW11QLkcBRecl?usp=drive_link",
+      "status": "live",
+      "order": 1,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:57:47.404Z"
+    },
+    {
+      "id": "res-mathematics-1",
+      "semesterId": "sem-1-1",
+      "code": "BIT102",
+      "title": "Mathematics I",
+      "description": "Sets, functions, limits, derivatives and the foundations of calculus.",
+      "type": "notes",
+      "url": "https://drive.google.com/drive/folders/1myBxxWzkjyR-FBS9rqeTOe_CcejwOIvt?usp=drive_link",
+      "status": "live",
+      "order": 2,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:57:10.808Z"
+    },
+    {
+      "id": "res-english",
+      "semesterId": "sem-1-1",
+      "code": "BIT103",
+      "title": "English",
+      "description": "Comprehension, composition, grammar and technical writing practice.",
+      "type": "notes",
+      "url": "https://drive.google.com/drive/folders/13Ea_xN_4NVbsxIf_MZR4xFwOoYkozKqL?usp=drive_link",
+      "status": "live",
+      "order": 3,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:56:46.138Z"
+    },
+    {
+      "id": "res-information-technology",
+      "semesterId": "sem-1-1",
+      "code": "BIT104",
+      "title": "Information Technology",
+      "description": "Computer fundamentals, hardware, software and introductory networking.",
+      "type": "notes",
+      "url": "https://drive.google.com/drive/folders/1NLK3wNprKLP3YeaTW0IeXagjF_IZtu9a?usp=drive_link",
+      "status": "live",
+      "order": 4,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:58:05.239Z"
+    },
+    {
+      "id": "res-c-programming",
+      "semesterId": "sem-1-1",
+      "code": "BIT105",
+      "title": "C Programming",
+      "description": "Syntax, control flow, functions, arrays, pointers and file handling.",
+      "type": "notes",
+      "url": "https://drive.google.com/drive/folders/19t45CEVXaencpTWaeJb24wgWtDni7I26?usp=drive_link",
+      "status": "live",
+      "order": 5,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:52:24.076Z"
+    }
+  ],
+  "assignments": [],
+  "team": [
+    {
+      "id": "team-cofounder",
+      "name": "[REPLACE: Co-founder name]",
+      "role": "Co-founder · Curation",
+      "bio": "[REPLACE: one or two lines about the co-founder — what they do, what they study, and why they started this library.]",
+      "initials": "CF",
+      "photo": "",
+      "group": "cofounder",
+      "links": [],
+      "order": 1,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "team-developer",
+      "name": "Dirghraj Giri",
+      "role": "Developer · Design & build",
+      "bio": "Developing useful things",
+      "initials": "DG",
+      "photo": "https://picsum.photos/536/354.jpg",
+      "group": "developer",
+      "links": [
+        {
+          "label": "Email",
+          "url": "mailto:giridirghraj@gmail.com"
+        },
+        {
+          "label": "Github",
+          "url": "https://www.github.com/drj7zz"
+        }
+      ],
+      "order": 2,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T15:49:16.551Z"
+    },
+    {
+      "id": "team-contributors",
+      "name": "Contributors",
+      "role": "Verified students & teachers",
+      "bio": "[REPLACE: list contributors here, or link to a contributors page. Keep each person's name with the subject they helped with.]",
+      "initials": "+",
+      "photo": "",
+      "group": "contributor",
+      "links": [],
+      "order": 3,
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "updatedAt": "2026-12-10T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "siteName": "Here Is The Note",
+    "college": "Southcity College of Science and Technology",
+    "location": "Birgunj, Parsa, Madhesh Province, Nepal",
+    "programme": "BIT · 1st Year · 1st Semester (Collection A)",
+    "email": "giridirghraj@gmail.com",
+    "contributionFormUrl": "https://github.com/drj7zz",
+    "heroHeadline": "Notes that stay honest,",
+    "heroAccent": "collected honestly.",
+    "heroSub": "A student-run library for the BIT programme. Materials are either shared directly by our teachers or drawn from publicly available sources. Assignments are written and published by verified students. Nothing here is sold, and nothing here is claimed as our own.",
+    "notice": "Only 1st Year 1st Semester is published. The rest of the programme is coming soon. If a link is empty, it is a placeholder waiting to be filled.",
+    "siteUrl": "http://localhost:3000",
+    "ogImage": "https://picsum.photos/536/354.jpg",
+    "policies": [
+      {
+        "title": "Content policy",
+        "body": "We publish only material shared by teachers or already publicly available. We credit sources where we can, we do not sell content, and we remove anything a rights-holder asks us to remove."
+      },
+      {
+        "title": "Terms of use & agreement",
+        "body": "This is a free, unofficial study resource. By using it you accept that material may contain errors, that it is not official college guidance, and that you use it at your own discretion."
+      },
+      {
+        "title": "Privacy",
+        "body": "We do not ask you to create an account and we do not sell data. Any analytics, if enabled, are anonymous. Links to external hosts follow their own privacy terms."
+      },
+      {
+        "title": "Disclaimer & takedown",
+        "body": "No ownership is claimed over third-party documents. If something here belongs to you and should be credited, corrected or removed, contact us and we will act."
+      }
+    ],
+    "updatedAt": "2026-12-10T15:53:35.611Z"
+  }
+}
