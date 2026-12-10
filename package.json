@@ -11,16 +11,20 @@
     "seed": "node scripts/seed.mjs"
   },
   "dependencies": {
-    "mongodb": "6.12.0",
-    "next": "15.1.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
+    "mongodb": "7.10.0",
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "22.10.7",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
+    "postcss": "8.5.34",
     "typescript": "5.7.3"
+  },
+  "overrides": {
+    "postcss": "8.5.34"
   }
 }
