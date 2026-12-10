@@ -20,7 +20,7 @@ dynamic **admin panel**.
 - **Next.js 15** (App Router, TypeScript, React 19)
 - **MongoDB** (driver `mongodb`) — optional. Without a connection string the app uses a local
   JSON store at `data/db.json` so it runs immediately.
-- Plain CSS (`app/globals.css`) — the grey opaque liquid-glass theme, no CSS framework.
+- Plain CSS (`app/globals.css`) — a minimal dark-grey theme with no CSS framework.
 - HMAC-signed cookie session for admin auth (no third-party auth library).
 
 ---
@@ -71,7 +71,7 @@ The JSON fallback is for preview only — it is not safe for concurrent users or
 ```
 app/
 ├── layout.tsx                 # root layout + site metadata
-├── globals.css                # all styling (liquid glass)
+├── globals.css                # site and admin styling
 ├── icon.svg                   # favicon
 ├── (site)/                    # public pages (fixed nav + footer)
 │   ├── page.tsx               # home
@@ -162,13 +162,11 @@ image files.)
 ## Design notes
 
 - **Theme:** dark grey with flat surfaces and simple divider lines.
-- **Fixed nav** (top) and **fixed footer** (bottom) on every public page; `body` has bottom padding
-  so content is never hidden behind the footer.
-- **Fixed "Contribute" button** floating above the footer.
+- **Floating nav** at the top and a normal-flow footer on every public page.
 - **Pages, not sections** — each nav item is its own route (`/materials`, `/team`, …).
-- **Typography:** Outfit (sans) + JetBrains Mono (codes/labels).
-- **Responsive:** single column on phones, no horizontal overflow; admin sidebar collapses to a
-  horizontal bar.
+- **Typography:** system sans-serif with monospace codes in admin views.
+- **Responsive:** compact navigation and single-column content on phones; admin sidebar collapses to
+  a horizontal bar.
 - **Accessibility:** skip link, focus rings, `aria-label`s, reduced-motion support.
 
 ---

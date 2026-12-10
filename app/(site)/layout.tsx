@@ -1,5 +1,5 @@
 import { SiteNav } from "@/components/SiteNav";
-import { SiteFooter, SiteFab } from "@/components/SiteFooter";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +9,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </a>
       <SiteNav />
       <main id="main">{children}</main>
-      <SiteFab />
       <SiteFooter />
     </>
   );

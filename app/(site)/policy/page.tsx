@@ -16,29 +16,23 @@ export default async function PolicyPage() {
     <div className="page">
       <div className="wrap">
         <header className="page-head">
-          <p className="kicker">Policy &amp; agreements</p>
-          <h1>The rules, in plain language</h1>
-          <p className="section-sub">
-            No ownership is claimed over third-party material. This site is student-run and
-            unofficial. Contact us for any correction or takedown.
-          </p>
+          <p className="kicker">Information</p>
+          <h1>Policies</h1>
+          <p className="section-sub">How we handle shared materials, privacy and corrections.</p>
         </header>
 
-        <div className="grid grid-2">
+        {db.settings.policies.length === 0 ? (
+          <p className="empty">No policies have been added yet.</p>
+        ) : <div className="grid grid-2 policy-list">
           {db.settings.policies.map((p, i) => (
-            <article key={i} className="card glass">
+            <article key={i} className="card policy-item">
               <h3>{p.title}</h3>
               <p className="muted">{p.body}</p>
             </article>
           ))}
-        </div>
+        </div>}
 
-        <div className="notice glass">
-          <span className="notice-icon" aria-hidden="true">i</span>
-          <p>
-            Requests are handled at <a href={`mailto:${db.settings.email}`}>{db.settings.email}</a>.
-          </p>
-        </div>
+        <p className="inline-note">Questions? <a href={`mailto:${db.settings.email}`}>Email the team</a>.</p>
       </div>
     </div>
   );

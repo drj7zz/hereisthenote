@@ -6,43 +6,44 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Materials",
-  description:
-    "BIT materials for Southcity College of Science and Technology, Birgunj — notes and PDFs shared by teachers or publicly available, organised by semester.",
+  description: "Browse BIT notes and PDFs by semester.",
 };
 
 export default async function MaterialsPage() {
   const db = await getDatabase();
   const countFor = (semesterId: string) =>
-    db.resources.filter((r) => r.semesterId === semesterId && r.status === "live").length;
+    db.resources.filter(
+      (resource) =>
+        resource.semesterId === semesterId &&
+        resource.status === "live" &&
+        Boolean(resource.url && resource.url !== "#"),
+    ).length;
 
   return (
     <div className="page">
       <div className="wrap">
         <header className="page-head">
-          <p className="kicker">Collection A</p>
-          <h1>Materials by semester</h1>
-          <p className="section-sub">
-            Choose a semester to open its subjects. Notes and PDFs are provided directly by teachers
-            or sourced from publicly available material. Each subject is a single clean link.
-          </p>
+          <p className="kicker">Study library</p>
+          <h1>Materials</h1>
+          <p className="section-sub">Notes and PDFs, organized by semester.</p>
         </header>
 
-        <div className="grid grid-3">
-          {db.semesters.map((s) => (
-            <SemesterCard
-              key={s.id}
-              slug={s.slug}
-              title={s.title}
-              status={s.status}
-              collection={s.collection}
-              description={
-                s.status === "live"
-                  ? `${s.description} ${countFor(s.id)} subjects available.`
-                  : s.description
-              }
-            />
-          ))}
-        </div>
+        {db.semesters.length === 0 ? (
+          <p className="empty">No semesters published yet.</p>
+        ) : (
+          <div className="grid grid-2 semester-list">
+            {db.semesters.map((semester) => (
+              <SemesterCard
+                key={semester.id}
+                slug={semester.slug}
+                title={semester.title}
+                status={semester.status}
+                count={countFor(semester.id)}
+                description={semester.description}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

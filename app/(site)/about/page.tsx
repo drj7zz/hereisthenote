@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getDatabase } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About & responsibility",
-  description:
-    "What Here Is The Note is and is not — a student-run library for Southcity College of Science and Technology, Birgunj.",
+  title: "About",
+  description: "A student-run BIT study library for Southcity College, Birgunj.",
 };
 
 export default async function AboutPage() {
@@ -17,44 +15,33 @@ export default async function AboutPage() {
     <div className="page">
       <div className="wrap">
         <header className="page-head">
-          <p className="kicker">Responsibility</p>
-          <h1>What this site is — and what it is not</h1>
-          <p className="section-sub">
-            We would rather state our limits plainly than overpromise. Please read this before you
-            rely on anything here.
-          </p>
+          <p className="kicker">About</p>
+          <h1>A student-run study library.</h1>
+          <p className="section-sub">Free BIT notes, PDFs and student assignments for {db.settings.college}.</p>
         </header>
 
-        <div className="grid grid-2">
-          <article className="card glass">
-            <h3>What this is</h3>
+        <div className="grid grid-2 info-grid">
+          <section className="info-section">
+            <h2>What you’ll find</h2>
             <ul className="check-list">
-              <li>A student-run study library for {db.settings.college}, Birgunj.</li>
-              <li><strong>Collection A:</strong> notes and PDFs shared by teachers or available publicly.</li>
-              <li>Assignments written and published by verified students, credited to them.</li>
-              <li>Free to access, with clean direct links and no sign-up wall.</li>
+              <li>Notes and PDFs shared by teachers or available publicly.</li>
+              <li>Student assignments, credited to their authors.</li>
+              <li>Direct links organized by semester.</li>
             </ul>
-          </article>
-
-          <article className="card glass">
-            <h3>What this is not</h3>
+          </section>
+          <section className="info-section">
+            <h2>What this isn’t</h2>
             <ul className="cross-list">
-              <li>Not an official website of the college, its management or its administration.</li>
-              <li>We do not claim authorship or ownership of third-party material.</li>
-              <li>We are not affiliated with, endorsed by or acting for any administrator.</li>
-              <li>Not a substitute for your teacher, syllabus or official exam notices.</li>
+              <li>An official college website.</li>
+              <li>A claim of ownership over third-party material.</li>
+              <li>A substitute for classes or official exam notices.</li>
             </ul>
-          </article>
+          </section>
         </div>
 
-        <div className="notice glass">
-          <span className="notice-icon" aria-hidden="true">i</span>
-          <p>
-            If you own material published here and want it credited differently or removed, write to{" "}
-            <a href={`mailto:${db.settings.email}`}>{db.settings.email}</a> and it will be handled
-            without argument. See also our <Link href="/policy">policy</Link>.
-          </p>
-        </div>
+        <p className="inline-note">
+          Need a correction or takedown? <a href={`mailto:${db.settings.email}`}>Email the team</a>.
+        </p>
       </div>
     </div>
   );

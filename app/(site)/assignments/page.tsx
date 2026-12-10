@@ -18,11 +18,8 @@ export default async function AssignmentsPage() {
       <div className="wrap">
         <header className="page-head">
           <p className="kicker">Student work</p>
-          <h1>Assignments, written by verified students</h1>
-          <p className="section-sub">
-            Every assignment here was written and published by a verified student of the college.
-            They are study references, not official submissions, and are credited to their author.
-          </p>
+          <h1>Assignments</h1>
+          <p className="section-sub">Student-written study references, credited to their authors.</p>
         </header>
 
         {db.assignments.length === 0 ? (

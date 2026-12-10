@@ -12,45 +12,32 @@ export const resourceIcon: Record<ResourceType, IconName> = {
 };
 
 export function StatusPill({ status }: { status: Status }) {
-  return (
-    <span className={`status-pill ${status}`}>
-      {status === "live" ? "Available" : "Coming soon"}
-    </span>
-  );
+  return <span className={`status-pill ${status}`}>{status === "live" ? "Live" : "Coming soon"}</span>;
 }
 
 export function ResourceCard({ resource }: { resource: Resource }) {
-  const live = resource.status === "live" && resource.url && resource.url !== "#";
-  const href = resource.url || "#";
-
-  const body = (
+  const available = resource.status === "live" && Boolean(resource.url && resource.url !== "#");
+  const content = (
     <>
       <div className="card-top">
         <span className="code">{resource.code || resource.type}</span>
-        <StatusPill status={live ? "live" : "soon"} />
-      </div>
-      <div className="icon">
-        <Icon name={resourceIcon[resource.type]} />
+        <StatusPill status={available ? "live" : "soon"} />
       </div>
       <h3>{resource.title}</h3>
-      <p className="muted">{resource.description}</p>
+      {resource.description && <p className="muted">{resource.description}</p>}
       <div className="card-foot">
-        <span className="meta">
-          {resource.type === "notes" ? "Notes · PDF" : resource.type.toUpperCase()}
-        </span>
-        <span className={`link-arrow ${live ? "" : "disabled"}`}>
-          {live ? "Open" : "Locked"} <span aria-hidden="true">→</span>
+        <span className="meta">{resource.type === "notes" ? "Notes · PDF" : resource.type.toUpperCase()}</span>
+        <span className={`link-arrow ${available ? "" : "disabled"}`}>
+          {available ? "Open" : "Unavailable"} <span aria-hidden="true">{available ? "↗" : ""}</span>
         </span>
       </div>
     </>
   );
 
-  if (!live) {
-    return <article className="card glass card-soon">{body}</article>;
-  }
+  if (!available) return <article className="card resource-card">{content}</article>;
   return (
-    <a className="card glass" href={href} target="_blank" rel="noopener noreferrer">
-      {body}
+    <a className="card resource-card" href={resource.url} target="_blank" rel="noopener noreferrer">
+      {content}
     </a>
   );
 }
@@ -58,32 +45,26 @@ export function ResourceCard({ resource }: { resource: Resource }) {
 export function SemesterCard({
   title,
   status,
-  collection,
+  count,
   description,
   slug,
 }: {
   title: string;
   status: Status;
-  collection: string;
+  count: number;
   description: string;
   slug: string;
 }) {
   return (
-    <Link className="card glass" href={`/materials/${slug}`}>
+    <Link className="card semester-card" href={`/materials/${slug}`}>
       <div className="card-top">
-        <span className="code">{collection}</span>
+        <span className="meta">{count} {count === 1 ? "subject" : "subjects"}</span>
         <StatusPill status={status} />
       </div>
-      <div className="icon">
-        <Icon name="layers" />
-      </div>
-      <h3>{title}</h3>
-      <p className="muted">{description}</p>
+      <h2>{title}</h2>
+      {description && <p className="muted">{description}</p>}
       <div className="card-foot">
-        <span className="meta">View semester</span>
-        <span className="link-arrow">
-          Open <span aria-hidden="true">→</span>
-        </span>
+        <span className="link-arrow">View semester <span aria-hidden="true">→</span></span>
       </div>
     </Link>
   );

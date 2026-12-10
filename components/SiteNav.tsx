@@ -8,7 +8,6 @@ const links = [
   { href: "/assignments", label: "Assignments" },
   { href: "/about", label: "About" },
   { href: "/team", label: "Team" },
-  { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -32,15 +31,13 @@ export function SiteNav() {
               key={l.href}
               href={l.href}
               className={pathname === l.href || pathname.startsWith(l.href + "/") ? "active" : ""}
+              aria-current={pathname === l.href || pathname.startsWith(l.href + "/") ? "page" : undefined}
             >
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <Link className="nav-cta" href="/materials">
-          <span className="dot" aria-hidden="true" /> 1st Sem live
-        </Link>
       </div>
     </header>
   );

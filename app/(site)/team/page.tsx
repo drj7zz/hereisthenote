@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/Icon";
 import { getDatabase } from "@/lib/store";
 import type { TeamGroup } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Team & founders",
-  description:
-    "The co-founder, developer and contributors behind Here Is The Note — Southcity College of Science and Technology, Birgunj.",
+  title: "Team",
+  description: "Meet the students behind Here Is The Note.",
 };
 
 const groupLabel: Record<TeamGroup, string> = {
-  cofounder: "Co-founder",
-  developer: "Developer",
+  cofounder: "Founders",
+  developer: "Development",
   contributor: "Contributors",
 };
-
-const groupIcon = {
-  cofounder: "spark",
-  developer: "code",
-  contributor: "users",
-} as const;
 
 export default async function TeamPage() {
   const db = await getDatabase();
@@ -31,53 +23,54 @@ export default async function TeamPage() {
     <div className="page">
       <div className="wrap">
         <header className="page-head">
-          <p className="kicker">The people</p>
-          <h1>Team, co-founder &amp; developer</h1>
-          <p className="section-sub">
-            The students who curate, build and verify this library. Profiles are managed from the
-            admin panel — names, roles, bios, photos and links.
-          </p>
+          <p className="kicker">People</p>
+          <h1>Our team</h1>
+          <p className="section-sub">The students who maintain this library.</p>
         </header>
 
         {db.team.length === 0 ? (
-          <div className="glass empty">
-            <Icon name="users" />
-            <p>Team profiles will appear here.</p>
-          </div>
+          <p className="empty">Team profiles coming soon.</p>
         ) : (
-          groups.map((g) => {
-            const members = db.team.filter((m) => m.group === g);
+          groups.map((group) => {
+            const members = db.team.filter((member) => member.group === group);
             if (members.length === 0) return null;
+
             return (
-              <div key={g} style={{ marginBottom: 36 }}>
-                <h2 style={{ fontSize: "1.1rem", marginBottom: 16 }}>{groupLabel[g]}</h2>
+              <section key={group} className="team-group">
+                <h2>{groupLabel[group]}</h2>
                 <div className="grid grid-3">
-                  {members.map((m) => (
-                    <article key={m.id} className="card glass">
-                      <div className="avatar">
-                        {m.photo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={m.photo} alt={m.name} />
-                        ) : (
-                          m.initials || groupIcon[g]
-                        )}
-                      </div>
-                      <h3>{m.name}</h3>
-                      <p className="role">{m.role}</p>
-                      <p className="muted">{m.bio}</p>
-                      {m.links.length > 0 && (
-                        <div className="profile-links">
-                          {m.links.map((l, i) => (
-                            <a key={i} href={l.url} target="_blank" rel="noopener noreferrer">
-                              {l.label}
-                            </a>
-                          ))}
+                  {members.map((member) => {
+                    const initials =
+                      member.initials ||
+                      member.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+
+                    return (
+                      <article key={member.id} className="card team-member">
+                        <div className="avatar">
+                          {member.photo ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={member.photo} alt={member.name} />
+                          ) : (
+                            initials
+                          )}
                         </div>
-                      )}
-                    </article>
-                  ))}
+                        <h3>{member.name}</h3>
+                        {member.role && <p className="role">{member.role}</p>}
+                        {member.bio && <p className="muted">{member.bio}</p>}
+                        {member.links.length > 0 && (
+                          <div className="profile-links">
+                            {member.links.map((link, index) => (
+                              <a key={index} href={link.url} target="_blank" rel="noopener noreferrer">
+                                {link.label} ↗
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
-              </div>
+              </section>
             );
           })
         )}
