@@ -125,14 +125,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .resource-list li a { min-height: 115px; display: flex; align-items: center; gap: 16px; padding: 22px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; font-size: 1.04rem; }
 .folder-icon { font-size: 2rem; }
 .resource-list li a span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.resource-arrow { flex: 0 0 auto; color: var(--subtle); transition: color .16s ease, transform .16s ease; }
+.resource-icon { flex: 0 0 auto; font-size: 1.35rem; }
+.notice-icon { color: var(--subtle); }
 .semester-card, .resource-card { gap: 14px; min-height: 220px; justify-content: center; padding: 30px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; }
 .semester-card:hover, .resource-card:hover { border-color: #b2aa94; background: #fffefa; }
 .semester-card h2 { font-size: 1.65rem; }
 .resource-card h3 { font-size: 1.35rem; }
 .semester-card .folder-icon, .resource-card .folder-icon { font-size: 2.4rem; }
 .resource-list li a:hover { color: var(--accent); }
-.resource-list li a:hover .resource-arrow { color: var(--accent); transform: translate(2px, -2px); }
 .home-note { display: flex; gap: 18px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); }
 .home-note p { color: var(--muted); font-size: .85rem; }
 

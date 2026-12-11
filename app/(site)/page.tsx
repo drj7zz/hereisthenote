@@ -25,14 +25,13 @@ export default async function HomePage() {
           </h1>
           <p className="lede">Notes, assignments and study files for BIT students.</p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/materials">Open study folders <span aria-hidden="true">→</span></Link>
+            <Link className="btn btn-primary" href="/materials">Browse materials</Link>
           </div>
         </section>
 
         <section className="availability" aria-labelledby="availability-title">
           <div className="availability-head">
             <div>
-              <p className="kicker">Start here</p>
               <h2 id="availability-title">{semester?.title || "Study materials"}</h2>
             </div>
             {semester && (
@@ -46,7 +45,7 @@ export default async function HomePage() {
                 <li key={resource.id} className="folder-item">
                   <a href={resource.url} target="_blank" rel="noopener noreferrer">
                     <span className="folder-icon" aria-hidden="true">📁</span><span>{resource.title}</span>
-                    <span className="resource-arrow" aria-hidden="true">↗</span>
+                    <span className="resource-icon" aria-hidden="true">📄</span>
                   </a>
                 </li>
               ))}
@@ -58,7 +57,7 @@ export default async function HomePage() {
 
         {db.settings.notice?.trim() && (
           <div className="home-note">
-            <span className="kicker">Notice</span>
+            <span className="notice-icon" aria-hidden="true">ℹ</span>
             <p>{db.settings.notice}</p>
           </div>
         )}

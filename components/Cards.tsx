@@ -22,9 +22,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
       <span className="folder-icon" aria-hidden="true">📁</span>
       <h3>{resource.title}</h3>
       {resource.description && <p className="muted">{resource.description}</p>}
-      <span className={`link-arrow ${available ? "" : "disabled"}`}>
-        {available ? "Open folder" : "Coming soon"} <span aria-hidden="true">{available ? "→" : ""}</span>
-      </span>
+      <span className="link-arrow">{available ? "Open" : "Coming soon"}</span>
     </>
   );
 
@@ -54,7 +52,7 @@ export function SemesterCard({
       <span className="folder-icon" aria-hidden="true">📁</span>
       <h2>{title}</h2>
       <p className="muted">{count} {count === 1 ? "subject" : "subjects"}{description ? ` · ${description}` : ""}</p>
-      <span className="link-arrow">Open folder <span aria-hidden="true">→</span></span>
+      <span className="link-arrow">Open</span>
     </Link>
   );
 }
