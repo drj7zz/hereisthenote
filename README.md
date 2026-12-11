@@ -20,7 +20,7 @@ dynamic **admin panel**.
 - **Next.js 15** (App Router, TypeScript, React 19)
 - **MongoDB** (driver `mongodb`) — optional. Without a connection string the app uses a local
   JSON store at `data/db.json` so it runs immediately.
-- Plain CSS (`app/globals.css`) — a minimal dark-grey theme with no CSS framework.
+- Plain CSS (`app/globals.css`) — a minimal white and soft-grey theme with no CSS framework.
 - HMAC-signed cookie session for admin auth (no third-party auth library).
 
 ---
@@ -161,7 +161,7 @@ image files.)
 
 ## Design notes
 
-- **Theme:** dark grey with flat surfaces and simple divider lines.
+- **Theme:** white, soft grey and charcoal with flat surfaces and simple dividers.
 - **Floating nav** at the top and a normal-flow footer on every public page.
 - **Pages, not sections** — each nav item is its own route (`/materials`, `/team`, …).
 - **Typography:** system sans-serif with monospace codes in admin views.
