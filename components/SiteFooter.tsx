@@ -9,12 +9,13 @@ export function SiteFooter() {
           <Link href="/materials">Materials</Link>
           <Link href="/assignments">Assignments</Link>
           <Link href="/team">Team</Link>
+          <Link href="/about">About</Link>
           <Link href="/policy">Policy</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/admin">Admin</Link>
         </nav>
         <p className="foot-legal">
-          © {new Date().getFullYear()} Here Is The Note · Student-run, not an official college site.
+          © {new Date().getFullYear()} Here Is The Note · Made for students.
         </p>
       </div>
     </footer>

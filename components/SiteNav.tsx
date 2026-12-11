@@ -7,8 +7,6 @@ const links = [
   { href: "/materials", label: "Materials" },
   { href: "/assignments", label: "Assignments" },
   { href: "/about", label: "About" },
-  { href: "/team", label: "Team" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteNav() {
@@ -18,7 +16,7 @@ export function SiteNav() {
     <header className="site-nav">
       <div className="nav-inner">
         <Link className="brand" href="/" aria-label="Here Is The Note, home">
-          <span className="brand-mark" aria-hidden="true">N</span>
+          <span className="brand-mark" aria-hidden="true">📚</span>
           <span className="brand-text">
             <strong>Here Is The Note</strong>
             <small>Southcity College · Birgunj</small>
